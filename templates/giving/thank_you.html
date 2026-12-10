@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section"><div class="container" style="text-align:center">
+    <h1>Thank You!</h1>
+    <p>Your gift of KES {{ donation.amount }} has been received.</p>
+    <p class="muted">Reference: {{ donation.reference }}</p>
+</div></section>
+{% endblock %}

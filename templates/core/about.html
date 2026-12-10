@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}About — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h1>About Us</h1></div></section>
+<section class="section">
+    <div class="container">
+        <h2>Our Vision</h2>
+        <p>To be a Christ-centered community transforming lives across our nation.</p>
+
+        <h2>Our Campuses</h2>
+        <ul class="list-grid">
+            {% for c in campuses %}<li><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></li>{% endfor %}
+        </ul>
+
+        <h2>Our Team</h2>
+        <div class="grid-3">
+            {% for m in staff %}
+                <div class="card">
+                    {% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}">{% endif %}
+                    <h3>{{ m.name }}</h3>
+                    <p class="muted">{{ m.role }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

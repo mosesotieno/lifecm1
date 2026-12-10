@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ ministry.name }}{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h1>{{ ministry.name }}</h1></div></section>
+<section class="section">
+    <div class="container">
+        <p class="muted">{{ ministry.campus.name }}</p>
+        <p>{{ ministry.description|linebreaks }}</p>
+        {% if ministry.leader %}<p><strong>Leader:</strong> {{ ministry.leader }}</p>{% endif %}
+    </div>
+</section>
+{% endblock %}

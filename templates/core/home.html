@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ site_settings.site_name }} — {{ site_settings.tagline }}{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <div class="container">
+        <h1>{{ site_settings.site_name }}</h1>
+        <p class="tagline">{{ site_settings.tagline }}</p>
+        <a href="{% url 'core:about' %}" class="btn btn-primary">Learn More</a>
+        <a href="{% url 'giving:donate' %}" class="btn btn-outline">Give Now</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Our Campuses</h2>
+        <div class="grid-3">
+            {% for campus in campuses %}
+                <div class="card">
+                    {% if campus.image %}<img src="{{ campus.image.url }}" alt="{{ campus.name }}">{% endif %}
+                    <h3>{{ campus.name }}</h3>
+                    <p>{{ campus.address|truncatewords:15 }}</p>
+                    <a href="{{ campus.get_absolute_url }}" class="btn btn-outline">Visit</a>
+                </div>
+            {% empty %}
+                <p>Add your first campus in the admin panel.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container">
+        <h2>Recent Sermons</h2>
+        <div class="grid-3">
+            {% for sermon in recent_sermons %}
+                <div class="card">
+                    {% if sermon.thumbnail %}<img src="{{ sermon.thumbnail.url }}" alt="{{ sermon.title }}">{% endif %}
+                    <h3>{{ sermon.title }}</h3>
+                    <p class="muted">{{ sermon.speaker.name }} · {{ sermon.date_preached }}</p>
+                    <a href="{{ sermon.get_absolute_url }}" class="btn btn-outline">Listen</a>
+                </div>
+            {% empty %}
+                <p>No sermons yet.</p>
+            {% endfor %}
+        </div>
+        <p style="margin-top:1.5rem;"><a href="{% url 'sermons:list' %}">View All Sermons →</a></p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Upcoming Events</h2>
+        <div class="grid-3">
+            {% for event in upcoming_events %}
+                <div class="card">
+                    <h3>{{ event.title }}</h3>
+                    <p class="muted">{{ event.start_time|date:"D, d M Y · H:i" }} · {{ event.location }}</p>
+                    <a href="{{ event.get_absolute_url }}" class="btn btn-outline">Details</a>
+                </div>
+            {% empty %}
+                <p>No upcoming events.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container">
+        <h2>Our Ministries</h2>
+        <div class="grid-3">
+            {% for ministry in ministries %}
+                <div class="card">
+                    <h3>{{ ministry.name }}</h3>
+                    <p>{{ ministry.description|truncatewords:20 }}</p>
+                    <a href="{{ ministry.get_absolute_url }}" class="btn btn-outline">Explore</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

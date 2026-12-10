@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Give — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h1>Give</h1>
+<p>Support the work of {{ site_settings.site_name }} via M-Pesa.</p></div></section>
+<section class="section"><div class="container two-col">
+    <form method="post" class="form card">
+        {% csrf_token %}{{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Give with M-Pesa</button>
+        <p class="muted small">You'll get an STK push on your phone. Enter your M-Pesa PIN to complete.</p>
+    </form>
+    <div>
+        <h3>Other ways to give</h3>
+        <p><strong>Paybill:</strong> 123456<br>
+           <strong>Account:</strong> TITHE / OFFERING / MISSIONS</p>
+        <p>For bank transfer details contact the office.</p>
+    </div>
+</div></section>
+{% endblock %}

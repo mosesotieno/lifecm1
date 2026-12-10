@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section"><div class="container">
+    <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
+    <p>This is your LifeCM member portal.</p>
+    <a href="{% url 'accounts:profile' %}" class="btn btn-outline">Edit Profile</a>
+    <a href="{% url 'accounts:logout' %}" class="btn btn-outline">Log out</a>
+</div></section>
+{% endblock %}

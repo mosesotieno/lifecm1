@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ sermon.title }}{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h1>{{ sermon.title }}</h1></div></section>
+<section class="section">
+    <div class="container two-col">
+        <div>
+            {% if sermon.video_url %}
+                <iframe width="100%" height="380" src="{{ sermon.video_url }}" frameborder="0" allowfullscreen></iframe>
+            {% elif sermon.thumbnail %}
+                <img src="{{ sermon.thumbnail.url }}" alt="" style="width:100%">
+            {% endif %}
+
+            <p class="muted">{{ sermon.speaker.name|default:"" }} · {{ sermon.date_preached }} · {{ sermon.scripture }}</p>
+            <p>{{ sermon.summary|linebreaks }}</p>
+            {{ sermon.notes|linebreaks }}
+
+            {% if sermon.audio_file %}
+            <audio controls style="width:100%; margin-top:1rem;">
+                <source src="{{ sermon.audio_file.url }}" type="audio/mpeg">
+            </audio>
+            {% endif %}
+        </div>
+        <div>
+            <h3>More Sermons</h3>
+            <ul>
+                {% for s in related %}<li><a href="{{ s.get_absolute_url }}">{{ s.title }}</a></li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

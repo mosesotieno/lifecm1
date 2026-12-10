@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ campus.name }} — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h1>{{ campus.name }}</h1></div></section>
+<section class="section">
+    <div class="container two-col">
+        <div>
+            <h2>About</h2>
+            <p>{{ campus.address }}</p>
+            <p><strong>Phone:</strong> {{ campus.phone }}<br><strong>Email:</strong> {{ campus.email }}</p>
+
+            <h2>Service Times</h2>
+            <ul>
+                {% for s in service_times %}
+                <li>{{ s.get_day_display }} — {{ s.name }} ({{ s.start_time|time:"H:i" }}–{{ s.end_time|time:"H:i" }})</li>
+                {% endfor %}
+            </ul>
+
+            <h2>Ministries</h2>
+            <ul>
+                {% for m in ministries %}
+                <li><a href="{{ m.get_absolute_url }}">{{ m.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h2>Leadership</h2>
+            {% for m in staff %}
+            <div class="staff-row">
+                {% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}" width="60">{% endif %}
+                <div><strong>{{ m.name }}</strong><br>{{ m.role }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

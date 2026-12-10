@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Ministries — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h1>Ministries</h1></div></section>
+<section class="section">
+    <div class="container grid-3">
+        {% for m in ministries %}
+        <div class="card">
+            {% if m.image %}<img src="{{ m.image.url }}" alt="{{ m.name }}">{% endif %}
+            <h3>{{ m.name }}</h3>
+            <p class="muted">{{ m.campus.name }}</p>
+            <p>{{ m.description|truncatewords:20 }}</p>
+            <a href="{{ m.get_absolute_url }}" class="btn btn-outline">Learn more</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

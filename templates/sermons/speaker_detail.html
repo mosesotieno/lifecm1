@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header"><div class="container"><h1>{{ speaker.name }}</h1></div></section>
+<section class="section"><div class="container">
+    <p>{{ speaker.bio }}</p>
+    <h3>Sermons</h3>
+    <ul>{% for s in sermons %}<li><a href="{{ s.get_absolute_url }}">{{ s.title }}</a></li>{% endfor %}</ul>
+</div></section>
+{% endblock %}

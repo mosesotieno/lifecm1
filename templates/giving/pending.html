@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section"><div class="container" style="text-align:center">
+    <h1>Check Your Phone</h1>
+    <p>We've sent an M-Pesa prompt to <strong>{{ donation.phone_number }}</strong>.</p>
+    <p>Enter your PIN to complete a gift of <strong>KES {{ donation.amount }}</strong>.</p>
+    <p class="muted">Reference: {{ donation.reference }}</p>
+</div></section>
+{% endblock %}

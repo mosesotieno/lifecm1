@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h1>{{ event.title }}</h1></div></section>
+<section class="section"><div class="container two-col">
+    <div>
+        {% if event.image %}<img src="{{ event.image.url }}" alt="" style="width:100%">{% endif %}
+        <p class="muted">{{ event.start_time|date:"D, d M Y · H:i" }} – {{ event.end_time|date:"H:i" }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+        <p>{{ event.description|linebreaks }}</p>
+    </div>
+    <div>
+        {% if form %}
+        <h3>Register</h3>
+        <form method="post" class="form">
+            {% csrf_token %}{{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Register</button>
+        </form>
+        {% elif event.is_past %}
+        <p class="muted">This event has passed.</p>
+        {% endif %}
+    </div>
+</div></section>
+{% endblock %}

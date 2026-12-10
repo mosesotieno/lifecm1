@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Sermons{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h1>Sermons</h1></div></section>
+<section class="section">
+    <div class="container">
+        <form method="get" class="filter-bar">
+            <input type="text" name="q" value="{{ q }}" placeholder="Search sermons...">
+            <select name="speaker">
+                <option value="">All speakers</option>
+                {% for s in speakers %}<option value="{{ s.id }}" {% if request.GET.speaker == s.id|stringformat:'s' %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+            </select>
+            <button class="btn btn-primary" type="submit">Filter</button>
+        </form>
+
+        <div class="grid-3">
+            {% for sermon in sermons %}
+            <div class="card">
+                {% if sermon.thumbnail %}<img src="{{ sermon.thumbnail.url }}" alt="">{% endif %}
+                <h3>{{ sermon.title }}</h3>
+                <p class="muted">{{ sermon.speaker.name|default:"—" }} · {{ sermon.date_preached }}</p>
+                <p>{{ sermon.scripture }}</p>
+                <a href="{{ sermon.get_absolute_url }}" class="btn btn-outline">Listen</a>
+            </div>
+            {% empty %}<p>No sermons found.</p>{% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Prev</a>{% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next →</a>{% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
